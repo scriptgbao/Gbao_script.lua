@@ -1,53 +1,60 @@
-local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+-- [[ ZYGAME SCRIPT - ULTIMATE ALL-IN-ONE 2026 ]]
+-- [[ DEVELOPED BY GIABAO ]]
 
--- Khởi tạo Menu
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/SaveManager.lua"))()
+
+-- [KHỞI TẠO UI]
 local Window = Fluent:CreateWindow({
     Title = "ZYGAME Hub | by GiaBao",
-    SubTitle = "v1.0",
+    SubTitle = "v1.0 - Mobile Optimized",
     TabWidth = 160,
-    Size = UDim2.fromOffset(600, 500),
+    Size = UDim2.fromOffset(580, 460),
+    Acrylic = true,
     Theme = "Dark",
 })
 
--- Tạo các Tab (Ngang phía trên)
 local Tabs = {
     Main = Window:AddTab({ Title = "Main", Icon = "home" }),
     Combat = Window:AddTab({ Title = "Combat", Icon = "sword" })
 }
 
--- Chia cột cho Tab Main (Giống hệt Zamex)
-local LeftBox = Tabs.Main:AddLeftGroupbox("Main")
-local RightBox = Tabs.Main:AddRightGroupbox("Law Boss")
-
--- Thêm tính năng vào cột trái
-LeftBox:AddToggle("AutoFarm", {Title = "Auto Farm", Default = false, Callback = function(v) print("Auto Farm:", v) end})
-LeftBox:AddToggle("AutoMystic", {Title = "Auto Mystic Island", Default = false})
-
--- Thêm tính năng vào cột phải
-RightBox:AddToggle("AutoLaw", {Title = "Auto Law Boss", Default = false})
-RightBox:AddToggle("AutoChip", {Title = "Auto Buy Chip", Default = false})
-
--- [CHỨC NĂNG BẬT/TẮT MENU BẰNG PHÍM TẮT]
-local UserInputService = game:GetService("UserInputService")
-
-UserInputService.InputBegan:Connect(function(input, gameProcessed)
-    if gameProcessed then return end
-    -- Ở đây mình chọn phím LeftControl (LeftCtrl) để bật/tắt
-    -- Bạn có thể đổi sang phím khác nếu muốn
-    if input.KeyCode == Enum.KeyCode.LeftControl then
-        Fluent:ToggleInterface()
+-- [LOGIC CÁC TÍNH NĂNG]
+local Farm_Enabled = false
+local function HopForBoss(BossName)
+    local enemies = workspace:FindFirstChild("Enemies") or workspace
+    local boss = enemies:FindFirstChild(BossName)
+    if boss and boss:FindFirstChild("HumanoidRootPart") then
+        game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = boss.HumanoidRootPart.CFrame
+    else
+        local PlaceId = game.PlaceId
+        local Servers = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/" .. PlaceId .. "/servers/Public?sortOrder=Asc&limit=100")).data
+        local Target = Servers[math.random(1, #Servers)]
+        game:GetService("TeleportService"):TeleportToPlaceInstance(PlaceId, Target.id, game.Players.LocalPlayer)
     end
-end)
-local ToggleGui = Instance.new("ScreenGui", game:GetService("CoreGui"))
-local ToggleButton = Instance.new("TextButton", ToggleGui)
-ToggleButton.Size = UDim2.new(0, 50, 0, 50)
-ToggleButton.Position = UDim2.new(0, 10, 0.5, -25)
-ToggleButton.Text = "ZY"
-ToggleButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-Instance.new("UICorner", ToggleButton)
+end
 
--- Logic nhấn vào nút để ẩn hiện menu
-ToggleButton.MouseButton1Click:Connect(function()
-    Fluent:ToggleInterface()
-end)
+-- [TAB MAIN - GIAO DIỆN ZAMEX STYLE]
+local LeftBox = Tabs.Main:AddLeftGroupbox("Farm Settings")
+LeftBox:AddToggle("AutoFarm", {Title = "Auto Farm", Default = false, Callback = function(v) Farm_Enabled = v end})
+LeftBox:AddToggle("AutoMirage", {Title = "Auto Mystic Island", Default = false})
+
+local RightBox = Tabs.Main:AddRightGroupbox("Boss & Items")
+RightBox:AddToggle("AutoLaw", {Title = "Auto Law Boss", Default = false})
+RightBox:AddToggle("AutoElite", {Title = "Auto Elite Hunter", Default = false})
+
+-- [TAB COMBAT]
+local CombatBox = Tabs.Combat:AddLeftGroupbox("Boss Hunter")
+CombatBox:AddButton({Title = "Săn Rip_Indra 👹", Callback = function() HopForBoss("Rip_Indra") end})
+CombatBox:AddButton({Title = "Săn Dough King 🍩", Callback = function() HopForBoss("Dough King") end})
+
+-- [NÚT ẨN/HIỆN MENU - DÀNH RIÊNG CHO MOBILE]
+local ToggleGui = Instance.new("ScreenGui", game:GetService("CoreGui"))
+local ToggleBtn = Instance.new("TextButton", ToggleGui)
+ToggleBtn.Size = UDim2.new(0, 50, 0, 50); ToggleBtn.Position = UDim2.new(0, 10, 0.5, -25)
+ToggleBtn.Text = "ZY"; ToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+ToggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255); Instance.new("UICorner", ToggleBtn)
+ToggleBtn.MouseButton1Click:Connect(function() Fluent:ToggleInterface() end)
+
+-- [THÔNG BÁO]
+Fluent:Notify({Title = "Zygame Hub", Content = "Script đã load thành công bởi GiaBao!", Duration = 5})
