@@ -1,0 +1,29 @@
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+
+-- Khởi tạo Menu
+local Window = Fluent:CreateWindow({
+    Title = "ZYGAME Hub | by GiaBao",
+    SubTitle = "v1.0",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(600, 500),
+    Theme = "Dark",
+})
+
+-- Tạo các Tab (Ngang phía trên)
+local Tabs = {
+    Main = Window:AddTab({ Title = "Main", Icon = "home" }),
+    Combat = Window:AddTab({ Title = "Combat", Icon = "sword" })
+}
+
+-- Chia cột cho Tab Main (Giống hệt Zamex)
+local LeftBox = Tabs.Main:AddLeftGroupbox("Main")
+local RightBox = Tabs.Main:AddRightGroupbox("Law Boss")
+
+-- Thêm tính năng vào cột trái
+LeftBox:AddToggle("AutoFarm", {Title = "Auto Farm", Default = false, Callback = function(v) print("Auto Farm:", v) end})
+LeftBox:AddToggle("AutoMystic", {Title = "Auto Mystic Island", Default = false})
+
+-- Thêm tính năng vào cột phải
+RightBox:AddToggle("AutoLaw", {Title = "Auto Law Boss", Default = false})
+RightBox:AddToggle("AutoChip", {Title = "Auto Buy Chip", Default = false})
+
