@@ -27,3 +27,27 @@ LeftBox:AddToggle("AutoMystic", {Title = "Auto Mystic Island", Default = false})
 RightBox:AddToggle("AutoLaw", {Title = "Auto Law Boss", Default = false})
 RightBox:AddToggle("AutoChip", {Title = "Auto Buy Chip", Default = false})
 
+-- [CHỨC NĂNG BẬT/TẮT MENU BẰNG PHÍM TẮT]
+local UserInputService = game:GetService("UserInputService")
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    -- Ở đây mình chọn phím LeftControl (LeftCtrl) để bật/tắt
+    -- Bạn có thể đổi sang phím khác nếu muốn
+    if input.KeyCode == Enum.KeyCode.LeftControl then
+        Fluent:ToggleInterface()
+    end
+end)
+local ToggleGui = Instance.new("ScreenGui", game:GetService("CoreGui"))
+local ToggleButton = Instance.new("TextButton", ToggleGui)
+ToggleButton.Size = UDim2.new(0, 50, 0, 50)
+ToggleButton.Position = UDim2.new(0, 10, 0.5, -25)
+ToggleButton.Text = "ZY"
+ToggleButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+Instance.new("UICorner", ToggleButton)
+
+-- Logic nhấn vào nút để ẩn hiện menu
+ToggleButton.MouseButton1Click:Connect(function()
+    Fluent:ToggleInterface()
+end)
